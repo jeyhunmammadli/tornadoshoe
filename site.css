@@ -1,0 +1,112 @@
+/* VOICE: Tornado brand — bold, simple, confident
+   IDEA: the brandbook cover — a giant red spiral cropped off the edge of a white page
+   PICTURE: oversized brand spiral in the hero, real TORNADO logo in the header
+   COLOUR and TYPE: brand red #ED1C24, black #231F20, white; Archivo expanded 900 for headings (close to the wordmark), Helvetica Neue for text as in the brandbook
+   LAYOUT: white header, scrolling nav row on phones; full-width bands; order pages are full-height frames */
+:root{--bg:#fff;--card:#f4f4f4;--ink:#231F20;--mute:#5f5b5c;--line:#e4e2e2;--black:#231F20;--red:#ED1C24;--redtext:#C8141B;--wa:#1a9e4b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3{font-family:Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif;font-stretch:125%;font-weight:900;line-height:1.04;text-wrap:balance;margin:0;letter-spacing:-.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:#fff;color:var(--black);border-bottom:1px solid var(--line)}
+.toprow{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;color:var(--black);text-decoration:none}
+.logo svg{height:34px;width:auto;display:block}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--black);font-weight:700;font-size:15px;padding:10px 12px;border-radius:999px;white-space:nowrap}
+.nav a:hover{background:var(--card)}
+.nav a[aria-current=page]{color:#fff;background:var(--red)}
+@media(max-width:900px){.toprow{padding-top:12px;gap:8px}.logo svg{height:28px}.nav{margin:0 -16px;padding:0 16px 10px;width:calc(100% + 32px)}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:17px}
+.btn.red{background:var(--red);color:#fff}
+.btn.dark{background:var(--black);color:#fff}
+.btn.line{border:2px solid currentColor}
+.btn.wa{background:var(--wa);color:#fff}
+.btn svg{width:22px;height:22px;flex:none}
+
+/* hero — cover of the brandbook */
+.hero{position:relative;overflow:hidden;background:#fff;padding:clamp(48px,8vw,120px) 0 clamp(56px,8vw,120px)}
+.hero .big{position:absolute;top:50%;right:-14vw;width:min(78vw,820px);transform:translateY(-50%);pointer-events:none}
+.hero .big svg{width:100%;height:auto;display:block;animation:turn 60s linear infinite}
+@keyframes turn{to{transform:rotate(-360deg)}}
+.herotext{position:relative;max-width:620px}
+.hero h1{font-size:clamp(38px,6.4vw,68px)}
+.hero h1 span{color:var(--red)}
+.hero p{color:var(--mute);font-size:19px;max-width:44ch;margin:18px 0 28px;background:rgba(255,255,255,.85)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:760px){.hero{padding-top:min(78vw,360px)}.hero .big{top:-6vw;right:-22vw;width:96vw;transform:none}}
+
+/* sections */
+.band{padding:clamp(44px,6vw,84px) 0}
+.band.alt{background:var(--card)}
+.band h2{font-size:clamp(28px,4vw,42px)}
+.sub{color:var(--mute);margin:10px 0 0;max-width:60ch}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.choice{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:20px;text-decoration:none;color:#fff;background:var(--black);min-height:300px}
+.choice.w{background:var(--red)}
+.choice .tag{align-self:flex-start;font-size:13px;font-weight:800;letter-spacing:.04em;padding:5px 12px;border-radius:999px;background:#fff;color:var(--black)}
+.choice h3{font-size:clamp(24px,3vw,30px)}
+.choice p{margin:0;opacity:.88}
+.choice ul{margin:4px 0 8px;padding-left:20px}
+.choice .go{margin-top:auto;font-weight:800;display:inline-flex;align-items:center;gap:8px}
+.choice .go::after{content:"→";transition:transform .2s}
+.choice:hover .go::after{transform:translateX(4px)}
+.choice .mark{position:absolute;right:-60px;bottom:-60px;width:220px;opacity:.16}
+.choice .mark svg{width:100%;height:auto;display:block}
+.choice .mark path{fill:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:28px 0 0;padding:0;list-style:none;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s;padding:22px;border-radius:18px;background:#fff}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;margin-bottom:12px}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps span{color:var(--mute);font-size:15px}
+.strip{position:relative;overflow:hidden;background:var(--black);color:#fff}
+.strip .mark{position:absolute;left:-90px;top:50%;transform:translateY(-50%);width:300px;opacity:.9}
+.strip .mark svg{width:100%;height:auto;display:block}
+.striprow{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding-left:max(5vw,16px)}
+@media(min-width:900px){.striprow{padding-left:200px}}
+@media(max-width:899px){.strip .mark{display:none}}
+.strip p{color:#c9c6c6;margin:8px 0 0}
+
+/* text pages */
+.page{padding:clamp(40px,6vw,72px) 0}
+.page h1{font-size:clamp(34px,5vw,52px)}
+.page h1::after{content:"";display:block;width:64px;height:6px;border-radius:3px;background:var(--red);margin-top:16px}
+.prose{max-width:66ch}
+.prose p{margin:16px 0}
+.prose .lead{font-size:20px;color:var(--ink)}
+.prose a{color:var(--redtext)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
+.cbox{background:var(--card);border-radius:20px;padding:10px 22px}
+.crow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.crow:last-child{border-bottom:0}
+.clbl{color:var(--mute);font-size:15px}
+.cval{font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+a.cval{color:var(--redtext)}
+a.cval[href^=tel],a.cval[href^="https://wa"]{white-space:nowrap}
+
+/* order frames */
+.framepage{height:100svh;display:flex;flex-direction:column}
+.framepage .top{position:relative}
+#app{flex:1;width:100%;border:0;display:block;background:var(--bg)}
+.setup{padding:48px 16px;color:var(--mute)}
+
+/* footer */
+.foot{background:var(--black);color:#a9a5a6;font-size:14px;padding:26px 0}
+.footrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.foot .logo{color:#fff}
+.foot .logo svg{height:26px}
+.fl{display:flex;gap:18px}
+.fl a{color:#fff;text-decoration:none;font-weight:600}
