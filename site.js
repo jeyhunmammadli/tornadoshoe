@@ -1,13 +1,13 @@
 /* ===== SAYT AYARLARI — yalnız bu hissəni dəyişin ===== */
 var SITE = {
   // Google Apps Script veb tətbiq linkiniz (sonu /exec ilə bitir):
-  APP_URL: '',
+  APP_URL: 'https://script.google.com/macros/s/AKfycbxuj-LJwnvb5D0doZLPlrLKd5Q1xZTxRjwZKLXlwdClZbpVMyF6TG_kDCBgrXox4W309A/exec',
   WHATSAPP: '994509775777',          // ölkə kodu + nömrə, + və boşluqsuz
   PHONE: '+994 50 222 11 11',
   ADDRESS: '44 Cəfər Cabbarlı küçəsi, Bakı 1065', // boş qalsa göstərilmir
   HOURS: '',                          // məsələn: 'B.e.–Şənbə, 09:00–19:00'
   INSTAGRAM: '',                      // məsələn: 'tornadoshoe' (@ olmadan)
-  EMAIL: ''                           // məsələn: 'jeyhun@tornadoshoe.com'
+  EMAIL: 'jeyhun@tornadoshoe.com'                           // məsələn: 'jeyhun@tornadoshoe.com'
 };
 /* ===================================================== */
 
